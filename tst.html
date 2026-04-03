@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wonder - Premium Toys for Curious Minds</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes slide-up {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .animate-slide-up {
+      animation: slide-up 0.3s ease-out;
+    }
+    
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Lucide Icons as inline SVG components
+    const ShoppingCart = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+    );
+
+    const Heart = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+      </svg>
+    );
+
+    const User = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    );
+
+    const Search = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+    );
+
+    const X = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </svg>
+    );
+
+    const Star = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+    );
+
+    const Check = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    );
+
+    const Award = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+      </svg>
+    );
+
+    const Shield = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+      </svg>
+    );
+
+    const Package = ({ size = 24, className = "" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+      </svg>
+    );
+
+    // Expanded product data - 32 products
+    const products = [
+      {
+        id: 1,
+        name: "Stellar Explorer Set",
+        category: "building",
+        price: 89.99,
+        age: "5-8",
+        description: "Build infinite galaxies",
+        image: "🚀",
+        rating: 4.9,
+        reviews: 284
+      },
+      {
+        id: 2,
+        name: "Creative Canvas Kit",
+        category: "arts",
+        price: 64.99,
+        age: "3-6",
+        description: "Express without limits",
+        image: "🎨",
+        rating: 4.8,
+        reviews: 192
+      },
+      {
+        id: 3,
+        name: "Magnetic Wonder Blocks",
+        category: "building",
+        price: 119.99,
+        age: "5-8",
+        description: "Engineering made playful",
+        image: "🧲",
+        rating: 5.0,
+        reviews: 456
+      },
+      {
+        id: 4,
+        name: "Ocean Discovery Lab",
+        category: "science",
+        price: 79.99,
+        age: "8-12",
+        description: "Explore marine mysteries",
+        image: "🌊",
+        rating: 4.7,
+        reviews: 128
+      },
+      {
+        id: 5,
+        name: "Rhythm & Melody Set",
+        category: "music",
+        price: 94.99,
+        age: "3-6",
+        description: "Create beautiful sounds",
+        image: "🎵",
+        rating: 4.9,
+        reviews: 203
+      },
+      {
+        id: 6,
+        name: "Garden Wonder Station",
+        category: "science",
+        price: 54.99,
+        age: "5-8",
+        description: "Grow and learn together",
+        image: "🌱",
+        rating: 4.8,
+        reviews: 167
+      },
+      {
+        id: 7,
+        name: "Puzzle Universe Box",
+        category: "puzzles",
+        price: 44.99,
+        age: "8-12",
+        description: "Challenge young minds",
+        image: "🧩",
+        rating: 4.6,
+        reviews: 289
+      },
+      {
+        id: 8,
+        name: "Coding Robot Friend",
+        category: "tech",
+        price: 149.99,
+        age: "8-12",
+        description: "Learn through play",
+        image: "🤖",
+        rating: 5.0,
+        reviews: 512
+      },
+      {
+        id: 9,
+        name: "Rainbow Architecture Set",
+        category: "building",
+        price: 109.99,
+        age: "5-8",
+        description: "Design dreamy structures",
+        image: "🏗️",
+        rating: 4.9,
+        reviews: 367
+      },
+      {
+        id: 10,
+        name: "Dinosaur Excavation Kit",
+        category: "science",
+        price: 69.99,
+        age: "8-12",
+        description: "Uncover ancient secrets",
+        image: "🦖",
+        rating: 4.8,
+        reviews: 421
+      },
+      {
+        id: 11,
+        name: "Watercolor Dreams Set",
+        category: "arts",
+        price: 49.99,
+        age: "3-6",
+        description: "Paint your imagination",
+        image: "🖌️",
+        rating: 4.7,
+        reviews: 156
+      },
+      {
+        id: 12,
+        name: "Space Station Builder",
+        category: "building",
+        price: 134.99,
+        age: "8-12",
+        description: "Construct cosmic bases",
+        image: "🛸",
+        rating: 5.0,
+        reviews: 298
+      },
+      {
+        id: 13,
+        name: "Mini Orchestra Collection",
+        category: "music",
+        price: 124.99,
+        age: "5-8",
+        description: "Compose masterpieces",
+        image: "🎼",
+        rating: 4.9,
+        reviews: 189
+      },
+      {
+        id: 14,
+        name: "Crystal Growing Lab",
+        category: "science",
+        price: 59.99,
+        age: "8-12",
+        description: "Crystallize pure wonder",
+        image: "💎",
+        rating: 4.8,
+        reviews: 234
+      },
+      {
+        id: 15,
+        name: "Origami Magic Kit",
+        category: "arts",
+        price: 39.99,
+        age: "5-8",
+        description: "Fold limitless creations",
+        image: "🦢",
+        rating: 4.6,
+        reviews: 178
+      },
+      {
+        id: 16,
+        name: "Smart Circuit Board",
+        category: "tech",
+        price: 99.99,
+        age: "8-12",
+        description: "Wire up innovation",
+        image: "⚡",
+        rating: 5.0,
+        reviews: 445
+      },
+      {
+        id: 17,
+        name: "3D Wooden Puzzles",
+        category: "puzzles",
+        price: 54.99,
+        age: "8-12",
+        description: "Assemble intricate models",
+        image: "🎯",
+        rating: 4.7,
+        reviews: 312
+      },
+      {
+        id: 18,
+        name: "Pottery Studio Set",
+        category: "arts",
+        price: 89.99,
+        age: "8-12",
+        description: "Sculpt and shape clay",
+        image: "🏺",
+        rating: 4.8,
+        reviews: 201
+      },
+      {
+        id: 19,
+        name: "Weather Science Station",
+        category: "science",
+        price: 74.99,
+        age: "8-12",
+        description: "Forecast the future",
+        image: "🌡️",
+        rating: 4.7,
+        reviews: 167
+      },
+      {
+        id: 20,
+        name: "Castle Construction Kit",
+        category: "building",
+        price: 129.99,
+        age: "5-8",
+        description: "Build medieval kingdoms",
+        image: "🏰",
+        rating: 4.9,
+        reviews: 389
+      },
+      {
+        id: 21,
+        name: "DJ Mixing Board",
+        category: "music",
+        price: 159.99,
+        age: "8-12",
+        description: "Mix beats like a pro",
+        image: "🎧",
+        rating: 5.0,
+        reviews: 267
+      },
+      {
+        id: 22,
+        name: "Logic Maze Challenge",
+        category: "puzzles",
+        price: 64.99,
+        age: "8-12",
+        description: "Master strategic thinking",
+        image: "🎲",
+        rating: 4.8,
+        reviews: 423
+      },
+      {
+        id: 23,
+        name: "Microscope Explorer Kit",
+        category: "science",
+        price: 94.99,
+        age: "8-12",
+        description: "Discover tiny worlds",
+        image: "🔬",
+        rating: 4.9,
+        reviews: 356
+      },
+      {
+        id: 24,
+        name: "Animation Studio Set",
+        category: "arts",
+        price: 79.99,
+        age: "8-12",
+        description: "Bring stories to life",
+        image: "🎬",
+        rating: 4.7,
+        reviews: 198
+      },
+      {
+        id: 25,
+        name: "Marble Run Deluxe",
+        category: "building",
+        price: 84.99,
+        age: "5-8",
+        description: "Design gravity tracks",
+        image: "🎪",
+        rating: 4.8,
+        reviews: 445
+      },
+      {
+        id: 26,
+        name: "Virtual Reality Headset",
+        category: "tech",
+        price: 199.99,
+        age: "8-12",
+        description: "Enter new dimensions",
+        image: "🥽",
+        rating: 5.0,
+        reviews: 589
+      },
+      {
+        id: 27,
+        name: "Kaleidoscope Creator",
+        category: "arts",
+        price: 44.99,
+        age: "5-8",
+        description: "Design mesmerizing patterns",
+        image: "🌈",
+        rating: 4.6,
+        reviews: 234
+      },
+      {
+        id: 28,
+        name: "Volcano Science Lab",
+        category: "science",
+        price: 69.99,
+        age: "8-12",
+        description: "Create erupting excitement",
+        image: "🌋",
+        rating: 4.9,
+        reviews: 378
+      },
+      {
+        id: 29,
+        name: "Brain Teaser Collection",
+        category: "puzzles",
+        price: 49.99,
+        age: "8-12",
+        description: "Unlock mental challenges",
+        image: "🧠",
+        rating: 4.7,
+        reviews: 289
+      },
+      {
+        id: 30,
+        name: "Drone Flight Academy",
+        category: "tech",
+        price: 179.99,
+        age: "8-12",
+        description: "Master aerial piloting",
+        image: "🚁",
+        rating: 5.0,
+        reviews: 467
+      },
+      {
+        id: 31,
+        name: "Piano Keyboard Starter",
+        category: "music",
+        price: 139.99,
+        age: "5-8",
+        description: "Play harmonious tunes",
+        image: "🎹",
+        rating: 4.8,
+        reviews: 312
+      },
+      {
+        id: 32,
+        name: "Engineering Bridge Kit",
+        category: "building",
+        price: 99.99,
+        age: "8-12",
+        description: "Construct strong spans",
+        image: "🌉",
+        rating: 4.9,
+        reviews: 401
+      }
+    ];
+
+    const categories = ["all", "building", "arts", "science", "music", "puzzles", "tech"];
+    const ageGroups = ["all", "3-6", "5-8", "8-12"];
+
+    function ToyBrandWebsite() {
+      const [cart, setCart] = useState([]);
+      const [wishlist, setWishlist] = useState([]);
+      const [user, setUser] = useState(null);
+      const [showCart, setShowCart] = useState(false);
+      const [showAuth, setShowAuth] = useState(false);
+      const [showCheckout, setShowCheckout] = useState(false);
+      const [checkoutStep, setCheckoutStep] = useState(1);
+      const [selectedCategory, setSelectedCategory] = useState("all");
+      const [selectedAge, setSelectedAge] = useState("all");
+      const [toast, setToast] = useState(null);
+      const [scrollY, setScrollY] = useState(0);
+      const heroRef = useRef(null);
+
+      // Load data from localStorage
+      useEffect(() => {
+        const savedCart = localStorage.getItem('toyCart');
+        const savedWishlist = localStorage.getItem('toyWishlist');
+        const savedUser = localStorage.getItem('toyUser');
+        
+        if (savedCart) setCart(JSON.parse(savedCart));
+        if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+        if (savedUser) setUser(JSON.parse(savedUser));
+      }, []);
+
+      // Save to localStorage
+      useEffect(() => {
+        localStorage.setItem('toyCart', JSON.stringify(cart));
+      }, [cart]);
+
+      useEffect(() => {
+        localStorage.setItem('toyWishlist', JSON.stringify(wishlist));
+      }, [wishlist]);
+
+      useEffect(() => {
+        if (user) {
+          localStorage.setItem('toyUser', JSON.stringify(user));
+        }
+      }, [user]);
+
+      // Parallax scroll effect
+      useEffect(() => {
+        const handleScroll = () => {
+          setScrollY(window.scrollY);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+      }, []);
+
+      const showToast = (message) => {
+        setToast(message);
+        setTimeout(() => setToast(null), 3000);
+      };
+
+      const addToCart = (product) => {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+          setCart(cart.map(item => 
+            item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          ));
+        } else {
+          setCart([...cart, { ...product, quantity: 1 }]);
+        }
+        showToast('Added to cart');
+      };
+
+      const removeFromCart = (productId) => {
+        setCart(cart.filter(item => item.id !== productId));
+      };
+
+      const updateQuantity = (productId, quantity) => {
+        if (quantity === 0) {
+          removeFromCart(productId);
+        } else {
+          setCart(cart.map(item => 
+            item.id === productId ? { ...item, quantity } : item
+          ));
+        }
+      };
+
+      const toggleWishlist = (product) => {
+        if (wishlist.find(item => item.id === product.id)) {
+          setWishlist(wishlist.filter(item => item.id !== product.id));
+          showToast('Removed from wishlist');
+        } else {
+          setWishlist([...wishlist, product]);
+          showToast('Added to wishlist');
+        }
+      };
+
+      const handleLogin = (email, password) => {
+        setUser({ email, name: email.split('@')[0] });
+        setShowAuth(false);
+        showToast('Welcome back!');
+      };
+
+      const handleSignup = (email, password, name) => {
+        setUser({ email, name });
+        setShowAuth(false);
+        showToast('Account created!');
+      };
+
+      const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      const filteredProducts = products.filter(p => {
+        const categoryMatch = selectedCategory === 'all' || p.category === selectedCategory;
+        const ageMatch = selectedAge === 'all' || p.age === selectedAge;
+        return categoryMatch && ageMatch;
+      });
+
+      const completeCheckout = () => {
+        setCart([]);
+        setCheckoutStep(4);
+        setTimeout(() => {
+          setShowCheckout(false);
+          setCheckoutStep(1);
+          showToast('Order placed successfully!');
+        }, 3000);
+      };
+
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-amber-50/20" style={{ fontFamily: 'Outfit, sans-serif' }}>
+          
+          {/* Navigation */}
+          <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/60">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16">
+                <div className="flex items-center space-x-12">
+                  <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                    Wonder
+                  </div>
+                  <div className="hidden md:flex space-x-8">
+                    <a href="#products" className="text-slate-700 hover:text-blue-600 transition-colors duration-300">Shop</a>
+                    <a href="#story" className="text-slate-700 hover:text-blue-600 transition-colors duration-300">Story</a>
+                    <a href="#reviews" className="text-slate-700 hover:text-blue-600 transition-colors duration-300">Reviews</a>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <button className="p-2 text-slate-600 hover:text-blue-600 transition-colors duration-300">
+                    <Search size={20} />
+                  </button>
+                  <button 
+                    onClick={() => setShowAuth(!showAuth)}
+                    className="p-2 text-slate-600 hover:text-blue-600 transition-colors duration-300"
+                  >
+                    <User size={20} />
+                  </button>
+                  <button 
+                    onClick={() => setShowCart(!showCart)}
+                    className="relative p-2 text-slate-600 hover:text-blue-600 transition-colors duration-300"
+                  >
+                    <ShoppingCart size={20} />
+                    {cartCount > 0 && (
+                      <span className="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                        {cartCount}
+                      </span>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nav>
+
+          {/* Hero Section */}
+          <section 
+            ref={heroRef}
+            className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
+          >
+            <div 
+              className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/5 to-amber-500/10"
+              style={{ transform: `translateY(${scrollY * 0.5}px)` }}
+            />
+            <div 
+              className="absolute top-20 right-20 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-3xl"
+              style={{ transform: `translate(${scrollY * 0.3}px, ${scrollY * 0.2}px)` }}
+            />
+            <div 
+              className="absolute bottom-20 left-20 w-96 h-96 bg-gradient-to-br from-amber-400/20 to-orange-400/20 rounded-full blur-3xl"
+              style={{ transform: `translate(${-scrollY * 0.2}px, ${scrollY * 0.3}px)` }}
+            />
+            
+            <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+              <div 
+                className="text-8xl mb-8 animate-float"
+                style={{ transform: `translateY(${scrollY * 0.2}px)` }}
+              >
+                🎨🚀🧸
+              </div>
+              <h1 
+                className="text-6xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 bg-clip-text text-transparent"
+                style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}
+              >
+                Inspire Imagination.
+              </h1>
+              <p className="text-xl md:text-2xl text-slate-600 mb-12 max-w-2xl mx-auto">
+                Premium toys designed for curious minds.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a 
+                  href="#products"
+                  className="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl font-semibold hover:shadow-xl hover:shadow-blue-500/50 transition-all duration-300 hover:-translate-y-1"
+                >
+                  Explore Collection
+                </a>
+                <a 
+                  href="#products"
+                  className="px-8 py-4 bg-white text-blue-600 rounded-2xl font-semibold border-2 border-blue-600 hover:bg-blue-50 transition-all duration-300 hover:-translate-y-1"
+                >
+                  View Best Sellers
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* Trust Signals */}
+          <section className="py-16 bg-white/60 backdrop-blur-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {[
+                  { icon: Award, text: "Award Winning" },
+                  { icon: Shield, text: "Safety Certified" },
+                  { icon: Package, text: "Free Shipping" },
+                  { icon: Star, text: "5-Star Rated" }
+                ].map((item, i) => (
+                  <div key={i} className="flex flex-col items-center text-center">
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-3">
+                      <item.icon size={28} className="text-white" />
+                    </div>
+                    <p className="text-slate-700 font-medium">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Products Section */}
+          <section id="products" className="py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-slate-900 to-blue-900 bg-clip-text text-transparent" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                  Our Collection
+                </h2>
+                <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+                  Carefully curated toys that spark creativity and wonder
+                </p>
+              </div>
+
+              {/* Category Filter */}
+              <div className="mb-12">
+                <div className="flex flex-wrap gap-3 justify-center mb-6">
+                  {categories.map(cat => (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                        selectedCategory === cat
+                          ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/50'
+                          : 'bg-white text-slate-700 hover:bg-blue-50 border border-slate-200'
+                      }`}
+                    >
+                      {cat.charAt(0).toUpperCase() + cat.slice(1)}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3 justify-center">
+                  {ageGroups.map(age => (
+                    <button
+                      key={age}
+                      onClick={() => setSelectedAge(age)}
+                      className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                        selectedAge === age
+                          ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/50'
+                          : 'bg-white text-slate-700 hover:bg-amber-50 border border-slate-200'
+                      }`}
+                    >
+                      {age === 'all' ? 'All Ages' : `Ages ${age}`}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Product Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {filteredProducts.map((product, index) => (
+                  <div
+                    key={product.id}
+                    className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2"
+                  >
+                    <div className="relative aspect-square bg-gradient-to-br from-slate-100 to-blue-50 flex items-center justify-center overflow-hidden">
+                      <div className="text-8xl group-hover:scale-110 transition-transform duration-300">
+                        {product.image}
+                      </div>
+                      <button
+                        onClick={() => toggleWishlist(product)}
+                        className="absolute top-4 right-4 w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-all duration-300"
+                      >
+                        <Heart 
+                          size={20} 
+                          className={wishlist.find(i => i.id === product.id) ? 'fill-red-500 text-red-500' : 'text-slate-400'}
+                        />
+                      </button>
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-1 mb-2">
+                        <Star size={14} className="fill-amber-400 text-amber-400" />
+                        <span className="text-sm font-medium text-slate-700">{product.rating}</span>
+                        <span className="text-sm text-slate-400">({product.reviews})</span>
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 mb-1">{product.name}</h3>
+                      <p className="text-sm text-slate-600 mb-4">{product.description}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-2xl font-bold text-blue-600">${product.price}</span>
+                        <button
+                          onClick={() => addToCart(product)}
+                          className="px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors duration-300 font-medium"
+                        >
+                          Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Brand Story */}
+          <section id="story" className="py-32 bg-gradient-to-br from-blue-900 to-slate-900 text-white relative overflow-hidden">
+            <div className="absolute inset-0 opacity-10">
+              <div className="absolute top-0 left-0 w-96 h-96 bg-blue-400 rounded-full blur-3xl" />
+              <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-400 rounded-full blur-3xl" />
+            </div>
+            <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h2 className="text-6xl font-bold mb-8" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                Designed for Wonder
+              </h2>
+              <p className="text-2xl leading-relaxed text-blue-100 max-w-3xl mx-auto">
+                Every toy we create is crafted with intention — to inspire curiosity, 
+                nurture creativity, and bring joy to every moment of play.
+              </p>
+            </div>
+          </section>
+
+          {/* Testimonials */}
+          <section id="reviews" className="py-20">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="text-5xl font-bold text-center mb-16 bg-gradient-to-r from-slate-900 to-blue-900 bg-clip-text text-transparent" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                Loved by Families
+              </h2>
+              <div className="grid md:grid-cols-3 gap-8">
+                {[
+                  { name: "Sarah M.", text: "The quality is exceptional. My daughter plays with these every single day.", rating: 5 },
+                  { name: "James K.", text: "Finally, toys that are both beautiful and educational. Worth every penny.", rating: 5 },
+                  { name: "Emily R.", text: "These sparked my son's creativity in ways I never imagined possible.", rating: 5 }
+                ].map((review, i) => (
+                  <div key={i} className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} size={18} className="fill-amber-400 text-amber-400" />
+                      ))}
+                    </div>
+                    <p className="text-slate-700 mb-6 leading-relaxed">"{review.text}"</p>
+                    <p className="font-semibold text-slate-900">{review.name}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Newsletter */}
+          <section className="py-20 bg-gradient-to-r from-blue-50 to-purple-50">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h2 className="text-4xl font-bold mb-4" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                Join Our Community
+              </h2>
+              <p className="text-slate-600 mb-8">
+                Get early access to new releases and exclusive offers
+              </p>
+              <div className="flex gap-3 max-w-md mx-auto">
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  className="flex-1 px-6 py-4 rounded-2xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none"
+                />
+                <button className="px-8 py-4 bg-blue-600 text-white rounded-2xl font-semibold hover:bg-blue-700 transition-colors duration-300">
+                  Subscribe
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* Footer */}
+          <footer className="bg-slate-900 text-white py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="grid md:grid-cols-4 gap-12 mb-12">
+                <div>
+                  <div className="text-2xl font-bold mb-4" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                    Wonder
+                  </div>
+                  <p className="text-slate-400">
+                    Premium toys for curious minds
+                  </p>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-4">Shop</h3>
+                  <ul className="space-y-2 text-slate-400">
+                    <li><a href="#" className="hover:text-white transition-colors">New Arrivals</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Best Sellers</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">All Products</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-4">Support</h3>
+                  <ul className="space-y-2 text-slate-400">
+                    <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Shipping</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Returns</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-4">Company</h3>
+                  <ul className="space-y-2 text-slate-400">
+                    <li><a href="#" className="hover:text-white transition-colors">About</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
+                    <li><a href="#" className="hover:text-white transition-colors">Sustainability</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div className="border-t border-slate-800 pt-8 text-center text-slate-400">
+                <p>&copy; 2024 Wonder. All rights reserved.</p>
+              </div>
+            </div>
+          </footer>
+
+          {/* Shopping Cart Sidebar */}
+          {showCart && (
+            <>
+              <div 
+                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+                onClick={() => setShowCart(false)}
+              />
+              <div className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 overflow-y-auto">
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-2xl font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                      Shopping Cart
+                    </h2>
+                    <button onClick={() => setShowCart(false)} className="p-2 hover:bg-slate-100 rounded-full">
+                      <X size={24} />
+                    </button>
+                  </div>
+
+                  {cart.length === 0 ? (
+                    <div className="text-center py-12">
+                      <ShoppingCart size={48} className="mx-auto text-slate-300 mb-4" />
+                      <p className="text-slate-600">Your cart is empty</p>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="space-y-4 mb-6">
+                        {cart.map(item => (
+                          <div key={item.id} className="flex gap-4 bg-slate-50 rounded-2xl p-4">
+                            <div className="w-20 h-20 bg-white rounded-xl flex items-center justify-center text-3xl">
+                              {item.image}
+                            </div>
+                            <div className="flex-1">
+                              <h3 className="font-semibold text-slate-900">{item.name}</h3>
+                              <p className="text-blue-600 font-bold">${item.price}</p>
+                              <div className="flex items-center gap-2 mt-2">
+                                <button
+                                  onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                  className="w-7 h-7 bg-white rounded-lg flex items-center justify-center hover:bg-slate-100"
+                                >
+                                  -
+                                </button>
+                                <span className="w-8 text-center font-medium">{item.quantity}</span>
+                                <button
+                                  onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                  className="w-7 h-7 bg-white rounded-lg flex items-center justify-center hover:bg-slate-100"
+                                >
+                                  +
+                                </button>
+                                <button
+                                  onClick={() => removeFromCart(item.id)}
+                                  className="ml-auto text-red-500 hover:text-red-700 text-sm"
+                                >
+                                  Remove
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="border-t border-slate-200 pt-6">
+                        <div className="flex justify-between mb-6">
+                          <span className="text-lg font-semibold">Total</span>
+                          <span className="text-2xl font-bold text-blue-600">${cartTotal.toFixed(2)}</span>
+                        </div>
+                        <button
+                          onClick={() => {
+                            setShowCart(false);
+                            setShowCheckout(true);
+                          }}
+                          className="w-full py-4 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl font-semibold hover:shadow-xl transition-all duration-300"
+                        >
+                          Checkout
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Auth Modal */}
+          {showAuth && (
+            <>
+              <div 
+                className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
+                onClick={() => setShowAuth(false)}
+              />
+              <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
+                <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-2xl font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                      {user ? 'Account' : 'Sign In'}
+                    </h2>
+                    <button onClick={() => setShowAuth(false)} className="p-2 hover:bg-slate-100 rounded-full">
+                      <X size={24} />
+                    </button>
+                  </div>
+
+                  {user ? (
+                    <div className="text-center py-8">
+                      <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-4">
+                        {user.name[0].toUpperCase()}
+                      </div>
+                      <h3 className="text-xl font-semibold mb-2">{user.name}</h3>
+                      <p className="text-slate-600 mb-6">{user.email}</p>
+                      <button
+                        onClick={() => {
+                          setUser(null);
+                          localStorage.removeItem('toyUser');
+                          setShowAuth(false);
+                          showToast('Logged out');
+                        }}
+                        className="px-6 py-3 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-colors"
+                      >
+                        Sign Out
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      <input
+                        type="email"
+                        placeholder="Email"
+                        className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none"
+                      />
+                      <input
+                        type="password"
+                        placeholder="Password"
+                        className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none"
+                      />
+                      <button
+                        onClick={() => handleLogin('user@example.com', 'password')}
+                        className="w-full py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors"
+                      >
+                        Sign In
+                      </button>
+                      <button
+                        onClick={() => handleSignup('user@example.com', 'password', 'User')}
+                        className="w-full py-3 bg-slate-100 text-slate-700 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
+                      >
+                        Create Account
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Checkout Modal */}
+          {showCheckout && (
+            <>
+              <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40" />
+              <div className="fixed inset-0 flex items-center justify-center z-50 p-4">
+                <div className="bg-white rounded-3xl p-8 max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto">
+                  <div className="flex items-center justify-between mb-8">
+                    <h2 className="text-2xl font-bold" style={{ fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+                      Checkout
+                    </h2>
+                    <button onClick={() => setShowCheckout(false)} className="p-2 hover:bg-slate-100 rounded-full">
+                      <X size={24} />
+                    </button>
+                  </div>
+
+                  {/* Progress Steps */}
+                  <div className="flex items-center justify-between mb-12">
+                    {['Shipping', 'Payment', 'Review', 'Complete'].map((step, i) => (
+                      <div key={i} className="flex items-center">
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold ${
+                          i + 1 <= checkoutStep ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'
+                        }`}>
+                          {i + 1 < checkoutStep ? <Check size={20} /> : i + 1}
+                        </div>
+                        {i < 3 && <div className={`w-16 h-1 mx-2 ${i + 1 < checkoutStep ? 'bg-blue-600' : 'bg-slate-200'}`} />}
+                      </div>
+                    ))}
+                  </div>
+
+                  {checkoutStep === 1 && (
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold mb-4">Shipping Details</h3>
+                      <input type="text" placeholder="Full Name" className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                      <input type="text" placeholder="Address" className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                      <div className="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="City" className="px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                        <input type="text" placeholder="ZIP Code" className="px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                      </div>
+                      <button
+                        onClick={() => setCheckoutStep(2)}
+                        className="w-full py-4 bg-blue-600 text-white rounded-2xl font-semibold hover:bg-blue-700 transition-colors mt-6"
+                      >
+                        Continue to Payment
+                      </button>
+                    </div>
+                  )}
+
+                  {checkoutStep === 2 && (
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold mb-4">Payment Information</h3>
+                      <input type="text" placeholder="Card Number" className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                      <div className="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="MM/YY" className="px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                        <input type="text" placeholder="CVV" className="px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-blue-600 focus:outline-none" />
+                      </div>
+                      <div className="flex gap-4 mt-6">
+                        <button
+                          onClick={() => setCheckoutStep(1)}
+                          className="flex-1 py-3 bg-slate-100 text-slate-700 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
+                        >
+                          Back
+                        </button>
+                        <button
+                          onClick={() => setCheckoutStep(3)}
+                          className="flex-1 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-colors"
+                        >
+                          Review Order
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {checkoutStep === 3 && (
+                    <div>
+                      <h3 className="text-lg font-semibold mb-4">Order Summary</h3>
+                      <div className="space-y-3 mb-6">
+                        {cart.map(item => (
+                          <div key={item.id} className="flex justify-between text-sm">
+                            <span>{item.name} x{item.quantity}</span>
+                            <span className="font-semibold">${(item.price * item.quantity).toFixed(2)}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="border-t border-slate-200 pt-4 mb-6">
+                        <div className="flex justify-between text-lg font-bold">
+                          <span>Total</span>
+                          <span className="text-blue-600">${cartTotal.toFixed(2)}</span>
+                        </div>
+                      </div>
+                      <div className="flex gap-4">
+                        <button
+                          onClick={() => setCheckoutStep(2)}
+                          className="flex-1 py-3 bg-slate-100 text-slate-700 rounded-xl font-semibold hover:bg-slate-200 transition-colors"
+                        >
+                          Back
+                        </button>
+                        <button
+                          onClick={completeCheckout}
+                          className="flex-1 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition-colors"
+                        >
+                          Place Order
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {checkoutStep === 4 && (
+                    <div className="text-center py-12">
+                      <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <Check size={40} className="text-green-600" />
+                      </div>
+                      <h3 className="text-2xl font-bold mb-4">Order Confirmed!</h3>
+                      <p className="text-slate-600 mb-2">Your order is on its way.</p>
+                      <p className="text-sm text-slate-500">Thank you for shopping with Wonder</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Toast Notification */}
+          {toast && (
+            <div className="fixed bottom-8 right-8 bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl z-50 animate-slide-up">
+              {toast}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    ReactDOM.render(<ToyBrandWebsite />, document.getElementById('root'));
+  </script>
+</body>
+</html>
